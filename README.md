@@ -51,6 +51,23 @@ identity before and after, the reward sums, the concept count, and the recogniti
 claim. The standard bandit life has chain root
 `a07e1d713b5222cc84b85d41efb6932de3ae84a18f8abe96debe446dce6d071e`.
 
+## Documentation
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — the organs, the life lifecycle, the
+  `LIFE1` receipt payload, why the replay is exact, and the recognition claim classes.
+- [docs/VERIFY.md](docs/VERIFY.md) — a stranger's step-by-step guide to verifying a
+  life without trusting the author.
+- [docs/MILESTONE.md](docs/MILESTONE.md) — the pre-registered criteria, the measured
+  run, the companion bridge, and the honest limits.
+
+## The life lifecycle
+
+Plant a blank mind, score it frozen (baseline), develop it session by session with a
+receipt pushed per session, then score it frozen again (trained). The chain root is
+the life's identity. Two plantings in the same niche reproduce it byte-for-byte; a
+frozen control discovers nothing. See `docs/ARCHITECTURE.md` for the receipt payload
+and the determinism argument, and `docs/VERIFY.md` to check it yourself.
+
 ## How it is built
 
 Composes three published organs by version: `dianoia` (the developing integer
