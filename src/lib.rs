@@ -29,6 +29,13 @@
 #[doc = include_str!("../README.md")]
 pub struct ReadmeDoctests;
 
+mod persist;
+
+pub use persist::{
+    load_persisted, persist_life, replay_persisted, PersistError, PersistedLife, LIFE_GENESIS,
+    PERSIST_MAGIC, PERSIST_VERSION,
+};
+
 use dianoia::dianoia_core::session::run_session;
 use dianoia::dianoia_host::world_by_name;
 use dianoia::Digest;
@@ -150,7 +157,7 @@ pub fn run_life(cfg: &LifeConfig) -> Result<LifeRecord, String> {
     let baseline_reward = evaluate(cfg, &blank);
 
     let mut mind = Mind::blank(cfg.seed);
-    let mut ledger = Ledger::with_genesis(b"first-life/v1");
+    let mut ledger = Ledger::with_genesis(LIFE_GENESIS);
     let train = SessionConfig {
         learn: true,
         ..SessionConfig::default()

@@ -46,8 +46,9 @@ niche-scoped referentiality measure and a larger pre-registered run.
   rests on the integer determinism island (`integer-island-cert`; GPU E3: INT8 MMA ==
   CPU oracle, 100 launches, 0 divergence). dianoia is pure integer, so it is in the
   island; a cross-device replay of this exact life is [inferred], not yet [measured].
-- One world, one seed, twenty sessions. One life, not a society; not the cross-model
-  frontier. The trunk standing up, not the civilization.
+- The baseline remains one world, one seed, twenty sessions. 0.1.2 adds a six-life
+  battery and a persisted image. A society and the cross-model frontier (N6) stay
+  later work. The trunk standing up, not the civilization.
 - "Life" and "voice" are operational, not consciousness claims.
 
 ## Where this goes next
@@ -55,4 +56,5 @@ niche-scoped referentiality measure and a larger pre-registered run.
 1. `recognition-cert` — the claim-classed recognition certificate as a reusable organ.
 2. `integer-island-cert` — the device-anchored determinism receipt (cross-hardware).
 3. `niche-lineage` — the receipt-fold spine: recognition density gates sedimentation.
-4. Scale one life to a society; push the cross-model voice frontier (N6).
+4. Scale one life to a society; push the cross-model voice frontier (N6). That
+   frontier stays research. 0.1.2 does not measure it.

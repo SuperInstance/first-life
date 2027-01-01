@@ -9,7 +9,7 @@ result so a stranger can check it.
 | Organ | Crate | What it contributes |
 |---|---|---|
 | The mind | `dianoia` 0.2.0 | A domain-blind integer mind that develops: earned log-odds bit weights, concepts discovered by an integer mutual-information threshold, a closed reason grammar, and an identity digest that *is* the current understanding. |
-| The chain | `receipt-ledger` 0.1.0 | A hash chain of canonically encoded receipts (`RCPT1`), with `push`, `root`, `anchor`, `verify`, and `replay_checked`. |
+| The chain | `receipt-ledger` 0.2.0 | A hash chain of canonically encoded receipts (`RCPT1`), with `push`, `root`, `anchor`, `verify`, `replay_checked`, and strict `to_bytes` / `from_bytes` decode. |
 | The vocabulary | `honest-core` 0.1.2 | The SHA-256 `Digest`, the closed `Verdict` vocabulary (Accept / Refuse / Inconclusive / CouldNotLook), and the canonical row conventions. |
 
 ## The life lifecycle
@@ -74,9 +74,39 @@ registers that the world exists); it admits no concepts and earns no weights. Th
 distinction is concept discovery and concept-referential reasons, not a literally
 unchanged identity.
 
+## The persisted image (`FLP1`)
+
+`persist_life` writes one life as a local byte string:
+
+```text
+"FLP1"             4 bytes
+version            u8        1
+world_len          u32 LE
+world              UTF-8
+seed               u64 LE
+sessions           u32 LE
+evals              u32 LE
+ledger_len         u64 LE
+ledger             receipt-ledger `to_bytes` image (`RLDG` v1)
+```
+
+`load_persisted` refuses a short header, bad magic, bad version, truncation,
+trailing bytes, an empty or non-UTF-8 world, and a ledger that
+`Ledger::from_bytes_with_genesis` refuses. Genesis stays out of band:
+`first-life/v1`. A stored-head fault names the exact 0-based record index.
+`replay_persisted` re-runs the stored config only when the requested world, seed,
+sessions, and evals match. A mismatch is refused before the other life is run.
+
+## The battery
+
+0.1.2 pins six lives: niches `bandit` and `grid`, seeds 1, 2, and 3, twenty
+sessions, eight evals. Bandit seed 1 is the original golden. The other five rows
+are additive fixtures in `data/battery.tsv`. Each life still replays byte-exactly.
+
 ## What this is not
 
-One world, one seed, twenty sessions: one life, not a society. The cross-model voice
-frontier and the full niche (room + shelf + codex + favorites) are later milestones.
+The baseline remains one world, one seed, twenty sessions. The battery is six
+lives. A society, the cross-model voice frontier (N6), and the full niche
+(room + shelf + codex + favorites) are later milestones.
 "Life" and "voice" are operational definitions — a reproducible developmental
 trajectory and a concept-referential reason grammar — not consciousness claims.

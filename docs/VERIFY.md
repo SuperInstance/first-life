@@ -6,13 +6,17 @@ recorded values on your own machine.
 ## 1. Build and test
 
 ```sh
-cargo test            # 8 tests: development, replay, frozen control, recognition, tamper, golden, doctests
+cargo test --locked   # original suite, battery, persistence, doctests
 cargo clippy --all-targets -- -D warnings
 cargo fmt --check
 ```
 
-MSRV is 1.77 (inherited from `dianoia`). The lockfile is byte-identical across the
-stable and 1.77 runs.
+MSRV is 1.77 (inherited from `dianoia`). The committed lockfile is version 3, so
+`cargo +1.77.0 test --locked` reads the same lock.
+
+The original 0.1.1 checks are still here: development, replay, frozen control,
+recognition, tamper, golden, and the crate doctest. 0.1.2 adds the battery test,
+three persistence tests, and the README persistence example.
 
 ## 2. Run the life
 
@@ -64,11 +68,35 @@ Flip one bit of a recorded receipt payload and re-fold: `replay_checked` must fa
 The `tampered_chain_fails_replay` test does exactly this. A life whose chain can be
 silently edited is not a receipt; this confirms it is.
 
-## 6. What you have verified
+## 6. Battery
+
+`cargo test --locked --test battery -- --nocapture` runs the six pinned lives in
+`data/battery.tsv`. Each life is planted twice. The test prints
+`battery_replay 6/6` and `battery_new_replay 5/5` when every chain matches its pin.
+Bandit seed 1 is the original golden. The other five rows are the additive fixtures.
+
+## 7. Persist and replay
+
+`persist_life` writes an `FLP1` image: the world, seed, sessions, evals, and the
+receipt-ledger bytes. `load_persisted` decodes that image with
+`Ledger::from_bytes_with_genesis` over genesis `first-life/v1`.
+`replay_persisted` re-runs the stored config only when the requested config matches.
+
+The persistence tests check three things:
+
+- The persisted bandit seed-1 life replays to the golden chain SHA-256.
+- Flipping one bit of the stored head of record 0 is refused, and the fault names
+  index 0.
+- Replaying that image as seed 2, or as niche `grid`, is refused. The other life
+  is not returned.
+
+## 8. What you have verified
 
 - A mind developed (identity moved, reward rose, concepts grew from zero).
 - The niche reproduces the understanding (two plantings, one chain root).
 - The voice is concept-referential where a frozen control is empty (VoiceRecognized).
 - The whole life replays byte-exactly and resists tampering.
+- The six battery lives match their pinned digests.
+- A persisted life round-trips, and a tampered or mismatched image is refused.
 
 You verified all of it from the rows, without trusting the author. That is the point.
